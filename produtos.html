@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Óculares</title>
+    <link href="style.css" type="text/css" rel="stylesheet">
+</head>
+<body>
+  <div class="pagina"> 
+
+    <div class="centralizar">
+        <div id="logo">
+            <img id="logoImg" src="logo.png" height="150px">
+        </div>
+    </div>
+
+    <header>
+        <button id="icone">🌙</button>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">início</a></li>
+            <li><a href="sobre.html">Sobre nós</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>  
+
+    <div class="promoimg">
+        <img id="promoimg" src="descclaro.png" alt="banner Óculares, com desconto" width="1000px" height="auto">
+    </div>
+
+    <section id="lista-compras">
+      <h2>Minha Lista de Compras</h2>
+      
+      <div class="form-compras">
+          <input type="text" id="itemInput" placeholder="Digite o nome do produto">
+          <button onclick="adicionarItem()">Adicionar</button>
+      </div>
+
+      <p id="mensagem"></p>
+
+      <ul id="lista"></ul>
+    </section> 
+
+    <div class="container-produtos">
+        <div class="produto">
+            <img src="oculos1.png">                                
+            <h3>Ray-Ban Hexagonal Flat</h3>
+            <p>Óculos de Sol Ray-Ban Hexagonal Flat RB3548NL - Dourado - 001/51</p>
+            <p><strong>R$ 893,00</strong></p>
+        </div>
+        <div class="produto">
+            <img src="oculos2.png">                                
+            <h3>Ray-Ban RB3503L</h3>
+            <p>Óculos de Sol Ray-Ban RB3503L - Preto Fosco - 006-71/64</p>
+            <p><strong>R$ 636,50</strong></p>
+        </div>
+        <div class="produto">   
+            <img src="oculos3.png">                                
+            <h3>Oakley Flak 2.0 XL Prizm</h3>
+            <p>Óculos de Sol Oakley Flak 2.0 XL Prizm OO9188 - Cinza Fosco/Vermelho - 918804/59</p>
+            <p><strong>R$ 1054,50</strong></p>
+        </div>
+        <div class="produto">  
+            <img src="oculos4.png">                                
+            <h3>Oakley Flak 2.0 XL Polar Prizm</h3>
+            <p>Óculos Oakley Flak 2.0 XL Polar Prizm OO9188 - Cinza Chumbo - 9188H3/59</p>
+            <p><strong>R$ 1330,00</strong></p>
+        </div>
+        <div class="produto">
+            <img src="oculos5.png">
+            <h3>Ray-Ban Aviator Large Metal</h3>
+            <p>Óculos de Sol Ray-Ban Aviator Large Metal RB3026 - Preto - L2821/62</p>
+            <p><strong>R$ 893,00</strong></p>
+        </div>
+        <div class="produto">
+            <img src="oculos6.png">
+            <h3>Ray-Ban Kiliane</h3>
+            <p>Óculos Ray-Ban Kiliane RB4395 - Preto - 667771/54</p>
+            <p><strong>R$ 826,50</strong></p>
+        </div>   
+    </div>
+
+  </div> 
+
+  <footer>
+    <p>&copy; 2025 Óculares. Todos os direitos reservados.</p>
+    <p>
+      <a href="index.html">Início</a> |
+      <a href="sobre.html">Sobre</a> |
+      <a href="produtos.html">Produtos</a> |
+      <a href="contato.html">Contato</a>
+    </p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('icone');
+    const body = document.body;
+    const promoimg = document.getElementById('promoimg');
+
+    body.classList.add('tema-claro');
+    promoimg.src = 'descclaro.png';
+
+    btn.addEventListener('click', () => {
+        const luz = body.classList.contains('tema-claro');
+        body.classList.toggle('tema-claro', !luz);
+        body.classList.toggle('tema-escuro', luz);
+        btn.textContent = luz ? '☀️' : '🌙';
+        promoimg.src = luz ? 'descescuro.png' : 'descclaro.png';
+    });
+  </script>
+
+  <script>
+    let listaCompras = [];
+
+    function carregarLocalStorage() {
+      const dados = localStorage.getItem("listaCompras");
+      if (dados) {
+        listaCompras = JSON.parse(dados);
+      }
+      listarItens();
+    }
+
+    function salvarLocalStorage() {
+      localStorage.setItem("listaCompras", JSON.stringify(listaCompras));
+    }
+
+    function mostrarMensagem(msg, cor="green") {
+      const mensagem = document.getElementById("mensagem");
+      mensagem.textContent = msg;
+      mensagem.style.color = cor;
+      setTimeout(() => mensagem.textContent = "", 2000);
+    }
+
+    function adicionarItem() {
+      const input = document.getElementById("itemInput");
+      const valor = input.value.trim();
+
+      if (valor === "") {
+        mostrarMensagem("Digite um produto válido", "red");
+        return;
+      }
+
+      if (listaCompras.includes(valor)) {
+        mostrarMensagem("Produto já adicionado", "red");
+        return;
+      }
+
+      listaCompras.push(valor);
+      salvarLocalStorage();
+      listarItens();
+      mostrarMensagem("Produto adicionado");
+      input.value = "";
+    }
+
+    function listarItens() {
+      const ul = document.getElementById("lista");
+      ul.innerHTML = "";
+
+      listaCompras.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.textContent = item + " ";
+
+        const btnEditar = document.createElement("button");
+        btnEditar.textContent = "Editar";
+        btnEditar.onclick = () => editarItem(index);
+
+        const btnExcluir = document.createElement("button");
+        btnExcluir.textContent = "Excluir";
+        btnExcluir.onclick = () => removerItem(index);
+
+        li.appendChild(btnEditar);
+        li.appendChild(btnExcluir);
+        ul.appendChild(li);
+      });
+    }
+
+    function removerItem(index) {
+      listaCompras.splice(index, 1);
+      salvarLocalStorage();
+      listarItens();
+      mostrarMensagem("Produto removido");
+    }
+
+    function editarItem(index) {
+      const input = document.getElementById("itemInput");
+      input.value = listaCompras[index];
+      removerItem(index); // evita duplicado
+    }
+
+    window.onload = carregarLocalStorage;
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Óculares</title>
+  <link href="style.css" type="text/css" rel="stylesheet">
+</head>
+<body>
+  <div class="pagina">
+    <div class="centralizar">
+      <div id="logo">
+        <img id="logoImg" src="logo.png" height="200px">
+      </div>
+
+      <header>
+        <button id="icone">🌙</button>
+      </header>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">início</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <h1>Quem Somos</h1>
+      <div class="imagem-com-texto2">
+        <img id="imgintro" src="deco.gif" width="300px">
+        <p class="somos">
+          Fundada com a missão de unir estilo, conforto e proteção, a <strong>Óculares</strong> oferece uma linha exclusiva de óculos de sol de alto padrão. Nossa paixão por design sofisticado e materiais de qualidade reflete-se em cada detalhe de nossos produtos. Mais do que vender óculos, queremos que você enxergue o mundo com atitude e elegância.
+        </p>
+      </div>
+    </div>
+
+    <footer class="rodape">
+      <p>&copy; 2025 Óculares. Todos os direitos reservados.</p>
+      <p>
+        <a href="index.html">Início</a> |
+        <a href="sobre.html">Sobre</a> |
+        <a href="produtos.html">Produtos</a> |
+        <a href="contato.html">Contato</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('icone');
+    const body = document.body;
+
+    body.classList.add('tema-claro');
+
+    btn.addEventListener('click', () => {
+      const luz = body.classList.contains('tema-claro');
+
+      body.classList.toggle('tema-claro', !luz);
+      body.classList.toggle('tema-escuro', luz);
+      btn.textContent = luz ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>

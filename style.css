@@ -1,0 +1,383 @@
+/* PADRÃO DO SITE */
+/* Layout que garante rodapé no final */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pagina {
+  flex: 1;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+.pagina {
+  border: 20px solid #000;
+  margin: 5px;
+  padding: 20px;
+  flex: 1;
+}
+
+h1 {
+  text-align: center;
+}
+.centralizar {
+  text-align: center;
+}
+
+/* NAVEGAÇÃO */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  overflow: hidden;
+  background-color: #000000;
+}
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0px;
+}
+li a {
+  display: flex;
+  color: white;
+  justify-content: center;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+li a:hover {
+  background-color: #d4b422;
+}
+.active {
+  background-color: #04AA6D;
+}
+li {
+  border-right: 1px solid #bbb;
+}
+li:last-child {
+  border-right: none;
+}
+
+/* PRODUTOS */
+.promoimg {
+  display: flex;
+  justify-content: center;
+  border-top: #ffffff;
+  border-style: solid;
+  border-width: 15px;
+  padding: 15px;
+}
+.container-produtos {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+.produto {
+  border: 1px solid #ffffff;
+  border-radius: 10px;
+  padding: 15px;
+  width: 200px;
+  text-align: center;
+  background-color: #ffffff;
+  color: #000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s, color 0.3s;
+}
+.produto:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.produto img {
+  width: 90%;
+  height: auto;
+  border-radius: 5px;
+}
+
+/* INÍCIO */
+.imagem-com-texto {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px;
+  width: 700px;
+  margin: 10px auto;
+  text-align: left;
+  text-indent: 200px;
+  font-size: 19px;
+  background-color: #007537;
+  color: white;
+}
+
+/* CONTATO */
+.contato {
+  text-align: center;
+  margin-top: 50px;
+}
+.contato input,
+.contato textarea {
+  display: block;
+  margin: 10px auto;
+  width: 300px;
+  padding: 8px;
+}
+.contato button {
+  padding: 10px 20px;
+  margin-top: 10px;
+}
+
+/* SOBRE NÓS */
+.imagem-com-texto2 {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 100px;
+  width: 900px;
+  margin: 10px auto;
+  text-align: center;
+  font-size: 19px;
+  background-color: #007537;
+  color: white;
+}
+
+/* RODAPÉ */
+footer {
+  background-color: #000;
+  color: #f4ca30;
+  text-align: center;
+  padding: 20px;
+  font-size: 15px;
+}
+
+footer a {
+  color: #f4f4f4;
+  text-decoration: none;
+  margin: 0 8px;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: #d4b422;
+  text-decoration: underline;
+}
+
+/* BOTÃO TEMA */
+#icone {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+  font-size: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#icone:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* TEMAS */
+body.tema-claro {
+  background-color: #ffffff;
+  color: #000000;
+}
+body.tema-claro .produto {
+  background-color: #ffffff;
+  color: #000000;
+}
+body.tema-claro nav ul li a {
+  color: white;
+}
+
+body.tema-escuro {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+body.tema-escuro .produto {
+  background-color: #1e1e1e;
+  color: #e0e0e0 ;
+}
+
+/*RESPONSIVIDADE*/
+/*TABLETS (TELAS ATÉ 768px)*/
+@media screen and (max-width: 768px) {
+  .imagem-com-texto,
+  .imagem-com-texto2 {
+    width: 90%;
+    flex-direction: column;
+    text-indent: 0;
+    text-align: center;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  .container-produtos {
+    gap: 20px;
+  }
+
+  .contato input,
+  .contato textarea {
+    width: 90%;
+  }
+}
+
+/* CELULARES (TELAS ATÉ 480px)*/
+@media screen and (max-width: 480px) {
+  body {
+    padding: 5px;
+    font-size: 14px;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  li a {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .imagem-com-texto,
+  .imagem-com-texto2 {
+    flex-direction: column;
+    width: 95%;
+    padding: 10px;
+    font-size: 16px;
+    text-indent: 0;
+    text-align: center;
+  }
+
+  .container-produtos {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    gap: 15px;
+  }
+
+  .produto {
+    width: 90%;
+  }
+
+  .contato input,
+  .contato textarea {
+    width: 100%;
+  }
+
+  #icone {
+    top: 10px;
+    right: 10px;
+    font-size: 1.2rem;
+  }
+}
+/* LISTA DE COMPRAS */
+#lista-compras {
+  margin: 30px auto;
+  max-width: 600px;
+  padding: 20px;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+}
+
+#lista-compras h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #000;
+}
+
+.form-compras {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.form-compras input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.form-compras button {
+  padding: 10px 20px;
+  background-color: #000;
+  color: #f4ca30;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.form-compras button:hover {
+  background-color: #d4b422;
+  color: #000;
+  transform: scale(1.05);
+}
+
+/* lista comrpas */
+#lista {
+  list-style: none;
+  padding: 0;
+}
+
+#lista li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #000000;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+}
+
+#lista li button {
+  margin-left: 8px;
+  padding: 5px 10px;
+  font-size: 14px;
+  background-color: #000;
+  color: #f4ca30;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+
+#lista li button:hover {
+  background-color: #d4b422;
+  color: #000;
+}
+
+@media screen and (max-width: 480px) {
+  .form-compras {
+    flex-direction: column;
+  }
+
+  .form-compras input, 
+  .form-compras button {
+    width: 100%;
+  }
+
+  #lista li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #lista li button {
+    margin-top: 5px;
+  }
+}

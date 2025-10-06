@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Óculares</title>
+    <link href="style.css" type="text/css" rel="stylesheet">
+</head>
+<body>
+  <div class="pagina">
+
+    <div class="centralizar">
+        <div id="logo">
+            <img id="logoImg" src="logo.png" height="200px">
+        </div>
+    </div>
+
+    <header>
+        <button id="icone">🌙</button>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">Sobre nós</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>  
+
+    <div class="contato">
+        <h2>Entre em Contato</h2>
+        <form>
+            <input type="text" name="nome" placeholder="Seu nome">
+            <input type="email" name="email" placeholder="Seu e-mail">
+            <textarea name="mensagem" rows="4" placeholder="Sua mensagem..."></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Óculares. Todos os direitos reservados.</p>
+    <p>
+      <a href="index.html">Início</a> |
+      <a href="sobre.html">Sobre</a> |
+      <a href="produtos.html">Produtos</a> |
+      <a href="contato.html">Contato</a>
+    </p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('icone');
+    const body = document.body;
+
+    body.classList.add('tema-claro');
+
+    btn.addEventListener('click', () => {
+        const luz = body.classList.contains('tema-claro');
+        body.classList.toggle('tema-claro', !luz);
+        body.classList.toggle('tema-escuro', luz);
+        btn.textContent = luz ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>
